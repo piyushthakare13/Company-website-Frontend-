@@ -1,0 +1,437 @@
+/* =========================
+   LOGO IMAGE
+========================= */
+
+.logo img {
+  height: 30px;
+  object-fit: contain;
+  cursor: pointer;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* hover effect */
+.logo img:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 10px rgba(138,180,255,0.6));
+}
+
+
+
+/* =========================
+   LOGO PREMIUM
+========================= */
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.logo-tech {
+  color: #ffffff;
+}
+
+.logo-verse {
+  background: linear-gradient(90deg, #6ea8ff, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* glow on hover */
+.logo:hover {
+  text-shadow: 0 0 25px rgba(138,180,255,0.6);
+  transition: 0.3s ease;
+}
+
+.logo {
+  cursor: pointer;
+}
+
+
+/* =========================
+   GLOBAL RESET
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================
+   BODY
+========================= */
+
+body {
+  position: relative;
+  z-index: 1;
+
+  background: transparent;
+  color: #fff;
+  font-family: Inter, sans-serif;
+
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* =========================
+   CANVAS (THREE.JS)
+========================= */
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 20px 10%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  z-index: 40;
+
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.nav-links a {
+  margin-left: 30px;
+  text-decoration: none;
+  color: white;
+  font-size: 16px;
+
+  transition: opacity 0.3s ease;
+}
+
+.nav-links a:hover {
+  opacity: 0.7;
+}
+
+.navbar {
+  transition: transform 0.3s ease;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+  position: relative;
+  z-index: 20;
+
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+
+  text-align: center;
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.typing::after {
+  content: "|";
+  animation: blink 1s infinite;
+  margin-left: 4px;
+}
+
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* =========================
+   BUTTON (PREMIUM)
+========================= */
+
+.magnetic {
+  position: relative;
+  z-index: 30;
+
+  padding: 16px 40px;
+  border-radius: 40px;
+  border: none;
+
+  background: rgba(255,255,255,0.95);
+  color: black;
+
+  font-weight: 500;
+  font-size: 16px;
+
+  cursor: pointer;
+
+  transition: all 0.35s ease;
+
+  overflow: hidden;
+}
+
+/* glow overlay */
+.magnetic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 40px;
+
+  background: radial-gradient(circle at center,
+    rgba(255,255,255,0.4),
+    transparent 70%);
+
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.magnetic:hover {
+  transform: scale(1.06);
+  box-shadow: 0 15px 50px rgba(255,255,255,0.25);
+}
+
+.magnetic:hover::after {
+  opacity: 1;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+.section {
+  position: relative;
+  z-index: 20;
+
+  min-height: 100vh;
+  padding: 0 15%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.section h2 {
+  font-size: 48px;
+  margin-bottom: 20px;
+  transition: 0.3s;
+}
+
+.section h2:hover {
+  text-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+.section p {
+  font-size: 20px;
+  max-width: 600px;
+  opacity: 0.8;
+}
+
+/* =========================
+   PROJECTS
+========================= */
+
+.projects {
+  display: flex;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+/* =========================
+   CARDS (PREMIUM)
+========================= */
+
+.card {
+  flex: 1;
+  padding: 30px;
+  border-radius: 20px;
+
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  transition: all 0.4s ease;
+
+  position: relative;
+  overflow: hidden;
+}
+
+/* glow effect follows mouse */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    circle at var(--x, 50%) var(--y, 50%),
+    rgba(255,255,255,0.15),
+    transparent 60%
+  );
+
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  border-color: rgba(255,255,255,0.2);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* =========================
+   CURSOR
+========================= */
+.cursor {
+  box-shadow: 0 0 8px rgba(255,255,255,0.6);
+}
+.cursor {
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  pointer-events: none;
+  z-index: 99999; /* MOST IMPORTANT */
+
+  transform: translate(-50%, -50%);
+}
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+  .reveal-text {
+    font-size: 40px;
+  }
+
+  .magnetic {
+    padding: 14px 28px;
+    font-size: 16px;
+  }
+
+  .projects {
+    flex-direction: column;
+  }
+}
+
+/* =========================
+   LOADER
+========================= */
+
+.loader {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 9999;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loader-text {
+  font-size: 32px;
+  letter-spacing: 2px;
+  opacity: 0.8;
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  transform: scale(0);
+  animation: ripple 0.6s linear;
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.section p {
+  margin-bottom: 15px;
+}
+
+
+
+
+/* =========================
+   ICON STRIP (FIXED CENTER)
+========================= */
+
+.icon-strip {
+  width: 100%;
+  overflow: hidden;
+  padding: 60px 0;
+
+  display: flex;
+  justify-content: center; /* CENTER ALIGN */
+}
+
+/* TRACK */
+.icon-track {
+  display: flex;
+  gap: 40px;
+
+  justify-content: center; /* KEEP CENTER */
+  align-items: center;
+
+  will-change: transform;
+}
+
+/* ICON STYLE */
+.icon {
+  width: 80px;
+  height: 80px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 30px;
+
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+
+  border: 1px solid rgba(255,255,255,0.1);
+
+  flex-shrink: 0; /* VERY IMPORTANT */
+}
+
+/* hover glow */
+.icon:hover {
+  box-shadow: 0 0 30px rgba(255,255,255,0.2);
+}
